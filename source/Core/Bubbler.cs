@@ -17,7 +17,7 @@ public static class Bubbler
 
   private static bool CanRender() => Settings.Activated && WorldRendererUtility.CurrentWorldRenderMode is WorldRenderMode.None or WorldRenderMode.Background && (Settings.AutoHideSpeed.Value is Settings.AutoHideSpeedDisabled || (int)Find.TickManager!.CurTimeSpeed < Settings.AutoHideSpeed.Value);
 
-  private static bool CanBeHeard(Pawn pawn) => !Settings.HearingCheck.Value || (pawn.Map is not null && (from colonist in pawn.Map.mapPawns?.FreeColonistsSpawned let hearing = colonist.health.capacities.GetLevel(PawnCapacityDefOf.Hearing) where !(hearing <= 0f) where colonist.Position.InHorDistOf(pawn.Position, Settings.HearingRange.Value * hearing) select colonist).Any());
+  private static bool CanBeHeard(Pawn pawn) => !Settings.HearingCheck.Value || (pawn.Map is not null && (from colonist in pawn.Map.mapPawns?.FreeColonistsSpawned let hearing = colonist.health?.capacities?.GetLevel(PawnCapacityDefOf.Hearing) where !(hearing <= 0f) where colonist.Position.InHorDistOf(pawn.Position, (float)(Settings.HearingRange.Value * hearing)) select colonist).Any());
 
   public static void Add(LogEntry entry)
   {
@@ -49,13 +49,13 @@ public static class Bubbler
 
     if (!Dictionary.ContainsKey(initiator)) { Dictionary[initiator] = []; }
 
-    Dictionary[initiator]!.Add(new Bubble(initiator, entry));
+    Dictionary[initiator].Add(new Bubble(initiator, entry));
   }
 
   private static void Remove(Pawn pawn, Bubble bubble)
   {
-    Dictionary[pawn]!.Remove(bubble);
-    if (Dictionary[pawn]!.Count is 0) { Dictionary.Remove(pawn); }
+    Dictionary[pawn].Remove(bubble);
+    if (Dictionary[pawn].Count is 0) { Dictionary.Remove(pawn); }
   }
 
   public static void Draw()
@@ -91,7 +91,7 @@ public static class Bubbler
 
   private static float GetAltitude()
   {
-    var altitude = Mathf.Max(1f, (float)Reflection.Verse_CameraDriver_RootSize.GetValue(Find.CameraDriver));
+    var altitude = Mathf.Max(1f, (float)(Reflection.Verse_CameraDriver_RootSize.GetValue(Find.CameraDriver) ?? 1f));
     Compatibility.Apply(ref altitude);
 
     return altitude;

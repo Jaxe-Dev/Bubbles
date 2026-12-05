@@ -9,17 +9,17 @@ public sealed class Mod : Verse.Mod
 {
   public const string Id = "Bubbles";
   public const string Name = "Interaction Bubbles";
-  public const string Version = "4.2";
+  public const string Version = "4.3";
 
-  public static Mod Instance = null!;
+  public static Mod Instance { get; private set; } = null!;
 
   public Mod(ModContentPack content) : base(content)
   {
     Instance = this;
 
-    GetSettings<Settings>()!.CheckResetRequired();
+    GetSettings<Settings>()?.CheckResetRequired();
 
-    new Harmony(Id).PatchAll();
+    new Harmony(Id).PatchAll(typeof(Mod).Assembly);
 
     Log("Initialized");
   }

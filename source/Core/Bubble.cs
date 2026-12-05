@@ -15,8 +15,7 @@ public class Bubble(Pawn pawn, LogEntry entry)
   private string? _text;
   private string Text => _text ??= GetText();
 
-  private GUIStyle? _style;
-  private GUIStyle Style => _style ??= new GUIStyle(Verse.Text.CurFontStyle)
+  private GUIStyle Style => field ??= new GUIStyle(Verse.Text.CurFontStyle)
   {
     alignment = TextAnchor.MiddleCenter,
     clipping = TextClipping.Clip
